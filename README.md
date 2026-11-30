@@ -1,4 +1,4 @@
-# Clamped conical sheets with a free apex: Lean formalization
+# A logarithmic lower bound for clamped conical sheets: Lean formalization
 
 This repository contains a Lean 4 / Mathlib formalization of the main results of the paper (cited
 as [CC] in the Lean files)
