@@ -314,7 +314,7 @@ theorem chi2_dU_eq_zero {C : NLCone} {u : Fin 3 → E2 → ℝ} (h : AdmissibleN
   · by_cases h9 : ‖x‖ ≤ 9
     · exact abs_nonpos_iff.1 (hout x h1 h9)
     · push Not at h9
-      rw [chi2.zero_of_le_dist (by rw [dist_zero_right]; show (2 : ℝ) ≤ ‖x‖; linarith)]; simp
+      rw [chi2.zero_of_le_dist (by rw [dist_zero_right]; change (2 : ℝ) ≤ ‖x‖; linarith)]; simp
   · exact abs_nonpos_iff.1 (bound_on_sphere (chi2.continuous.mul (continuous_dU h.u_smooth))
       hout h1.symm)
 
@@ -356,7 +356,7 @@ theorem dU_sq_le {C : NLCone} {Cd : ℝ} {u : Fin 3 → E2 → ℝ} (h : Admissi
     · rw [dU_eq_zero h h1 h4]; simpa using hD
     · push Not at h1
       rw [D2, chi2.one_of_mem_closedBall (by
-          rw [mem_closedBall, dist_zero_right]; show ‖x‖ ≤ 3 / 2; linarith),
+          rw [mem_closedBall, dist_zero_right]; change ‖x‖ ≤ 3 / 2; linarith),
         one_mul]
 
 /-- The plate energy `E_h(u) = ∫_{B₁} dist²(Du, O(2,3)) + h²|D²u|²`. -/

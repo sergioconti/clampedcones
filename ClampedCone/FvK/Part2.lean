@@ -76,9 +76,10 @@ theorem integral_mul_Pm_comm (ker : Kernel) (m N : ℕ) {ψ g : E2 → ℝ} (hψ
 
 /-! ### Uniform bounds on compact sets -/
 
-theorem exists_bound_family {ι : Type*} [Fintype ι] {g : ι → E2 → ℝ}
+theorem exists_bound_family {ι : Type*} [Finite ι] {g : ι → E2 → ℝ}
     (hg : ∀ i, Continuous (g i)) (hgc : ∀ i, HasCompactSupport (g i)) :
     ∃ M, 0 ≤ M ∧ ∀ i y, |g i y| ≤ M := by
+  have := Fintype.ofFinite ι
   choose M hM using fun i => (show IsCc (g i) from ⟨hg i, hgc i⟩).exists_bound
   refine ⟨∑ i, |M i|, by positivity, fun i y => (hM i y).trans ((le_abs_self _).trans ?_)⟩
   exact Finset.single_le_sum (f := fun i => |M i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
@@ -183,7 +184,8 @@ theorem integral_hessDet_C2 (ker : Kernel) {U : E2 → ℝ} (hU : ContDiff ℝ 2
     exact mul_le_of_le_one_right hε.le ((div_le_one (by positivity)).2 (by linarith))
   -- approximation
   have ev1 : ∀ a : Fin 2, ∀ᶠ m in atTop, ∀ N x, |Pm ker m N (pd a U) x - pd a U x| ≤ δ :=
-    fun a => eventually_abs_Pm_sub_le ker (continuous_pd_of_C1 hU1 a) (hasCompactSupport_pd hUc a) hδ
+    fun a => eventually_abs_Pm_sub_le ker (continuous_pd_of_C1 hU1 a) (hasCompactSupport_pd hUc a)
+        hδ
   have ev2 : ∀ a b : Fin 2, ∀ᶠ m in atTop,
       ∀ N x, |Pm ker m N (pd a (pd b U)) x - pd a (pd b U) x| ≤ δ := fun a b =>
     eventually_abs_Pm_sub_le ker (continuous_pd_pd hU a b) (hasCompactSupport_pd_pd hUc a b) hδ

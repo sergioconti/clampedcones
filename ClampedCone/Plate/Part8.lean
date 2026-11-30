@@ -110,7 +110,8 @@ theorem abs_top_le (hF : FieldC b₀ Zc CG CL Cb) (hS : Setup ker U N mstar Mt e
     · rw [indicator_of_notMem hx]
       simp [nGrad, pd_etaR_zero_eq_zero hx 0, pd_etaR_zero_eq_zero hx 1]
   have hint1 : Integrable fun x => nGrad (etaR 0) x *
-      nGradU (fun α y => PmF ker j N U α y - V α y) x * (nHessU (PmF ker j N U) x + nHessU V x) := by
+      nGradU (fun α y => PmF ker j N U α y - V α y) x *
+        (nHessU (PmF ker j N U) x + nHessU V x) := by
     have hηc : Continuous (nGrad (etaR 0)) := by
       unfold nGrad
       exact (continuous_pd_of_C1 ((contDiff_etaR _).of_le (by simp)) 0).abs.add
@@ -126,7 +127,8 @@ theorem abs_top_le (hF : FieldC b₀ Zc CG CL Cb) (hS : Setup ker U N mstar Mt e
     rw [integral_indicator hT.measurableSet, integral_const_mul]))
   have hCS := setIntegral_mul_le_sqrt hT hfc hgc hf0 hg0
   have hf2 : ∫ x in topT, f x ^ 2 ≤ 6 * (epsM j ^ 2 / 4 * Q) := by
-    have hφ : ∀ ι : Idx, ContDiff ℝ 1 (pd ι.1 (U ι.2)) := fun ι => contDiff_one_pd (hS.smooth ι.2) ι.1
+    have hφ : ∀ ι : Idx, ContDiff ℝ 1 (pd ι.1 (U ι.2)) := fun ι =>
+      contDiff_one_pd (hS.smooth ι.2) ι.1
     have hφc : ∀ ι : Idx, HasCompactSupport (pd ι.1 (U ι.2)) := fun ι =>
       hasCompactSupport_pd (hS.csupp ι.2) ι.1
     have hpt2 : ∀ x, ∑ ι : Idx, gradU D x ι ^ 2 =
@@ -134,7 +136,7 @@ theorem abs_top_le (hF : FieldC b₀ Zc CG CL Cb) (hS : Setup ker U N mstar Mt e
       refine Finset.sum_congr rfl fun ι _ => ?_
       rw [gradU_apply]
       have d1 : Differentiable ℝ (PmF ker j N U ι.2) := (hUj ι.2).differentiable (by norm_num)
-      show pd ι.1 (fun y => PmF ker j N U ι.2 y - U ι.2 y) x ^ 2 = _
+      change pd ι.1 (fun y => PmF ker j N U ι.2 y - U ι.2 y) x ^ 2 = _
       rw [pd_sub d1 ((hS.smooth ι.2).differentiable (by norm_num))]
       simp only [PmF]
       rw [pd_Pm ker j N ((hS.smooth ι.2).of_le (by norm_num)) ι.1]

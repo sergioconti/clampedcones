@@ -81,7 +81,8 @@ theorem cAll_le {c h₀ : ℝ} (hc : 0 < c) (hh₀ : 0 < h₀) : cAll c h₀ ≤
 and `F h ≥ h₁ F h₁` for `h ≥ h₁ = hOne h₀`, then `F h ≥ cAll c h₀ · h² log(1/h)`. -/
 theorem lower_all_h {c h₀ h : ℝ} (hc : 0 < c) (hh₀ : 0 < h₀) (hh : 0 < h) (h1 : h ≤ 1)
     {F : ℝ → ℝ≥0∞}
-    (hsmall : ∀ h' : ℝ, 0 < h' → h' ≤ h → h' < h₀ → ENNReal.ofReal (c * h' ^ 2 * log (1 / h')) ≤ F h')
+    (hsmall : ∀ h' : ℝ, 0 < h' → h' ≤ h → h' < h₀ →
+      ENNReal.ofReal (c * h' ^ 2 * log (1 / h')) ≤ F h')
     (hmono : hOne h₀ ≤ h → ENNReal.ofReal (hOne h₀) * F (hOne h₀) ≤ F h) :
     ENNReal.ofReal (cAll c h₀ * h ^ 2 * log (1 / h)) ≤ F h := by
   have hl := log_one_div_nonneg hh h1
@@ -125,19 +126,20 @@ theorem energyN_mono {h h' : ℝ} (hh : 0 ≤ h) (hle : h ≤ h') (u : Fin 3 →
 theorem energyW_mono {h h' : ℝ} (hh : 0 ≤ h) (hle : h ≤ h') (Gw : Fin 2 → Fin 2 → E2 → ℝ)
     (Gf : Fin 2 → E2 → ℝ) (Hf : Fin 2 → Fin 2 → E2 → ℝ) :
     energyW h Gw Gf Hf ≤ energyW h' Gw Gf Hf :=
-  lintegral_mono fun x => ofReal_add_sq_mul_mono
+  lintegral_mono fun _x => ofReal_add_sq_mul_mono
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) hh hle
 
 theorem energyNW_mono {h h' : ℝ} (hh : 0 ≤ h) (hle : h ≤ h') (G : Fin 3 → Fin 2 → E2 → ℝ)
     (H : Fin 3 → Fin 2 → Fin 2 → E2 → ℝ) : energyNW h G H ≤ energyNW h' G H :=
-  lintegral_mono fun x => ofReal_add_sq_mul_mono
+  lintegral_mono fun _x => ofReal_add_sq_mul_mono
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
       sq_nonneg _) hh hle
 
 /-- `ofReal(a + h'² b) ≤ (h'/h)² ofReal(a + h² b)` for `a, b ≥ 0`, `0 < h ≤ h'`. -/
-theorem ofReal_add_sq_mul_le {a b h h' : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hh : 0 < h)
+theorem ofReal_add_sq_mul_le {a b h h' : ℝ} (ha : 0 ≤ a) (_hb : 0 ≤ b) (hh : 0 < h)
     (hle : h ≤ h') :
-    ENNReal.ofReal (a + h' ^ 2 * b) ≤ ENNReal.ofReal ((h' / h) ^ 2) * ENNReal.ofReal (a + h ^ 2 * b) := by
+    ENNReal.ofReal (a + h' ^ 2 * b) ≤ ENNReal.ofReal ((h' / h) ^ 2) * ENNReal.ofReal
+        (a + h ^ 2 * b) := by
   rw [← ENNReal.ofReal_mul (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
   have h1 : 1 ≤ (h' / h) ^ 2 := one_le_pow₀ (by rw [le_div_iff₀ hh]; linarith)

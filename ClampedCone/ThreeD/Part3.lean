@@ -37,7 +37,7 @@ theorem Qc_eq_cube (p : E2) (h : ℝ) : Qc p h = Rigidity.cube (cylPt p 0) (h / 
   constructor
   · rintro ⟨h1, h2, h3⟩ i
     refine Fin.lastCases ?_ (fun j => ?_) i
-    · show |z (Fin.last 2) - (cylPt p 0) (Fin.last 2)| < h / 2
+    · change |z (Fin.last 2) - (cylPt p 0) (Fin.last 2)| < h / 2
       rw [cylPt_last, sub_zero, abs_lt]; exact ⟨h2, h3⟩
     · simpa using h1 j
   · intro h
@@ -82,7 +82,8 @@ theorem Qc_subset {p : E2} {h R : ℝ} (hh : 0 < h) (hp : ‖p‖ + h < R) :
 structure Hyp (h : ℝ) (y : Fin 3 → E3s → ℝ) (Dy : Fin 3 → Fin 3 → E3s → ℝ) : Prop where
   grad : ∀ α k, DeGiorgi.HasWeakPartialDeriv k (Dy α k) (y α)
     (Sobolev.cylinder (univ : Set E2) (-(h / 2)) (h / 2))
-  memy : ∀ α, MemLp (y α) 2 (volume.restrict (Sobolev.cylinder (ball (0 : E2) 2) (-(h / 2)) (h / 2)))
+  memy : ∀ α, MemLp (y α) 2
+      (volume.restrict (Sobolev.cylinder (ball (0 : E2) 2) (-(h / 2)) (h / 2)))
   memD : ∀ α k, MemLp (Dy α k) 2
     (volume.restrict (Sobolev.cylinder (ball (0 : E2) 2) (-(h / 2)) (h / 2)))
 

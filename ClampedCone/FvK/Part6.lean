@@ -163,7 +163,7 @@ theorem arith_ref {A2 Cext c L H q C₂ lam : ℝ} (hA2 : 0 ≤ A2) (hCext0 : 0 
         have := (div_le_iff₀ hlam).1 hC₂
         linarith
 
-theorem arith_mem {A3 S h c L t δ lam : ℝ} (hA3 : 0 ≤ A3) (hc : 0 ≤ c) (hh : 0 < h)
+theorem arith_mem {A3 S h c L t δ lam : ℝ} (hA3 : 0 ≤ A3) (_hc : 0 ≤ c) (hh : 0 < h)
     (hL1 : 1 ≤ L) (hSle : S ≤ h * (√c * √L)) (ht0 : 0 ≤ t) (ht : h * t ≤ h ^ (1 / 4 : ℝ))
     (hE : L * h ^ (1 / 4 : ℝ) < δ) (hδ : δ = lam / (8 * (A3 * √c + 1))) (hlam : 0 < lam) :
     A3 * S * t ≤ lam / 8 := by

@@ -137,7 +137,7 @@ theorem sq_kernel_F_le {h : ℝ} (hh : 0 < h) {p : E2} {κ : E2 → ℝ} {K : �
 
 theorem sq_kernel_E_le {h : ℝ} (hh : 0 < h) {p : E2} {κ : E2 → ℝ} {K : ℝ} (hK : ∀ v, |κ v| ≤ K)
     (hκS : ∀ w, w ∉ Sq p h → κ (p - w) = 0) {g : E2 → ℝ} (hg : Continuous g) {L : ℝ}
-    (hL0 : 0 ≤ L) (hgL : ∀ w ∈ Sq p h, |g p - g w| ≤ L * h) :
+    (_hL0 : 0 ≤ L) (hgL : ∀ w ∈ Sq p h, |g p - g w| ≤ L * h) :
     (∫ w, κ (p - w) * (g p - g w)) ^ 2 ≤ K ^ 2 * L ^ 2 * h ^ 6 := by
   have : IsFiniteMeasure (volume.restrict (Sq p h)) := ⟨by simpa using volume_Sq_lt_top p hh⟩
   have hb : ∀ᵐ w ∂(volume.restrict (Sq p h)), ‖g p - g w‖ ≤ L * h :=

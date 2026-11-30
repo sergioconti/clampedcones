@@ -154,7 +154,10 @@ theorem R0_mem {x : E2} (hx : 1 / 2 < ‖x‖) : toE9 (R0 C x) ∈ SO3 := by
   refine ⟨fun i j => ?_, ?_⟩
   · have e01 : a0 * b0 + a1 * b1 + a2 * b2 = 0 := by simpa using h01
     fin_cases i <;> fin_cases j <;>
-      simp [R0, Fin.sum_univ_three] <;>
+      simp only [Fin.zero_eta, Fin.isValue, toE9_apply, R0, Nat.succ_eq_add_one, Nat.reduceAdd,
+          colR_apply, Matrix.cons_val_zero, Fin.sum_univ_three, ↓reduceIte, Fin.mk_one,
+          Matrix.cons_val_one, zero_ne_one, Fin.reduceFinMk, Matrix.cons_val, Fin.reduceEq,
+          one_ne_zero] <;>
       first
       | linear_combination h00
       | linear_combination h11
@@ -163,7 +166,8 @@ theorem R0_mem {x : E2} (hx : 1 / 2 < ‖x‖) : toE9 (R0 C x) ∈ SO3 := by
       | (rw [n0, n1, n2]; ring)
   · rw [Matrix.det_fin_three]
     simp only [toE9_apply, Matrix.of_apply, R0, colR_apply]
-    simp
+    simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val]
     rw [n0, n1, n2] at hnn ⊢
     linear_combination hnn
 
@@ -244,7 +248,8 @@ theorem thicknessAvg_eq_cone {h : ℝ} (hh : 0 < h) {Y : E3s → ℝ} {α : Fin 
 theorem collar_ae {h : ℝ} {y : Fin 3 → E3s → ℝ} {Dy : Fin 3 → Fin 3 → E3s → ℝ}
     (hgrad : ∀ α k, DeGiorgi.HasWeakPartialDeriv k (Dy α k) (y α)
       (cylinder (univ : Set E2) (-(h / 2)) (h / 2)))
-    (hmem : ∀ α k, MemLp (Dy α k) 2 (volume.restrict (cylinder (ball (0 : E2) 2) (-(h / 2)) (h / 2))))
+    (hmem : ∀ α k, MemLp (Dy α k) 2
+        (volume.restrict (cylinder (ball (0 : E2) 2) (-(h / 2)) (h / 2))))
     (heq : ∀ α, ∀ᵐ z : E3s, z ∈ cylinder (univ : Set E2) (-(h / 2)) (h / 2) →
       1 ≤ ‖projInit z‖ → y α z = cone3 C α z) :
     ∀ᵐ z ∂(volume.restrict (cylinder {x : E2 | 1 < ‖x‖ ∧ ‖x‖ < 2} (-(h / 2)) (h / 2))),

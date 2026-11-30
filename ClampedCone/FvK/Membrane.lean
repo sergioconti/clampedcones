@@ -151,8 +151,8 @@ theorem curlcurl_strain {W : Fin 2 → E2 → ℝ} (hW : ∀ c, ContDiff ℝ 3 (
   ring
 
 /-- Cauchy–Schwarz: `∫ fg ≤ √(∫f²) √(∫g²)` for nonnegative `f, g`. -/
-theorem integral_mul_le_sqrt {μ : Measure E2} {f g : E2 → ℝ} (hf0 : ∀ x, 0 ≤ f x)
-    (hg0 : ∀ x, 0 ≤ g x) (hf : Integrable (fun x => f x ^ 2) μ)
+theorem integral_mul_le_sqrt {μ : Measure E2} {f g : E2 → ℝ} (_hf0 : ∀ x, 0 ≤ f x)
+    (_hg0 : ∀ x, 0 ≤ g x) (hf : Integrable (fun x => f x ^ 2) μ)
     (hg : Integrable (fun x => g x ^ 2) μ) (hfg : Integrable (fun x => f x * g x) μ) :
     ∫ x, f x * g x ∂μ ≤ √(∫ x, f x ^ 2 ∂μ) * √(∫ x, g x ^ 2 ∂μ) := by
   set A := ∫ x, f x ^ 2 ∂μ

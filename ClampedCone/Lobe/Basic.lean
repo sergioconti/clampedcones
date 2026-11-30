@@ -96,7 +96,8 @@ theorem pd_bDot_sub {b : E2 → E2} (hb : ContDiff ℝ 1 b) {u : E2 → ℝ} (hu
   have e0 := e 0
   have e1 := e 1
   simp only [show (1 : Fin 2) - 0 = 1 from rfl, show (1 : Fin 2) - 1 = 0 from rfl] at e0 e1
-  rw [e0, e1, pd_comp_gradV (differentiable_bc hb 0) hu2, pd_comp_gradV (differentiable_bc hb 0) hu2,
+  rw [e0, e1, pd_comp_gradV (differentiable_bc hb 0) hu2,
+    pd_comp_gradV (differentiable_bc hb 0) hu2,
     pd_comp_gradV (differentiable_bc hb 1) hu2, pd_comp_gradV (differentiable_bc hb 1) hu2]
   have c1 : pd 0 (pd 1 (pd 0 u)) x = pd 1 (pd 0 (pd 0 u)) x := by rw [pd_comm (hp2 0) 0 1]
   have c2 : pd 0 (pd 1 (pd 1 u)) x = pd 1 (pd 0 (pd 1 u)) x := by rw [pd_comm (hp2 1) 0 1]
@@ -602,7 +603,8 @@ theorem abs_lobe_sub_le {b : E2 → E2} (hb : ContDiff ℝ 1 b) {B B' Z : ℝ}
   -- the bound
   have hu1 := hu.differentiable (by norm_num)
   have hv1 := hv.differentiable (by norm_num)
-  have hpz : ∀ a, pd a z = fun x => pd a u x - pd a v x := fun a => funext fun x => pd_sub hu1 hv1 a x
+  have hpz : ∀ a, pd a z = fun x => pd a u x - pd a v x := fun a =>
+    funext fun x => pd_sub hu1 hv1 a x
   have hW_le : ∀ i a x, |W i a x| ≤ |pd i (pd a u) x| + |pd i (pd a v) x| := fun i a x => by
     have hdu := (contDiff_one_pd hu a).differentiable one_ne_zero
     have hdv := (contDiff_one_pd hv a).differentiable one_ne_zero

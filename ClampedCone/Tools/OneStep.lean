@@ -246,9 +246,11 @@ theorem integral_mul_charge1 (ker : Kernel) (n : ℕ) {G H : E2 → ℝ} (hG : C
   have i01 : Integrable fun x => pd 0 Ψ x * cW0 G' H' x + pd 1 Ψ x * cW1 G' H' x :=
     (integrable_mul_of_cs (cΨk 0) c0' s0').add (integrable_mul_of_cs (cΨk 1) c1' s1')
   have j0 : Integrable fun x => pd 0 Ψ x * mollStep ker n (cW0 G H) x :=
-    integrable_mul_of_cs (cΨk 0) (continuous_mollStep ker n c0) (hasCompactSupport_mollStep ker n s0)
+    integrable_mul_of_cs (cΨk 0) (continuous_mollStep ker n c0)
+        (hasCompactSupport_mollStep ker n s0)
   have j1 : Integrable fun x => pd 1 Ψ x * mollStep ker n (cW1 G H) x :=
-    integrable_mul_of_cs (cΨk 1) (continuous_mollStep ker n c1) (hasCompactSupport_mollStep ker n s1)
+    integrable_mul_of_cs (cΨk 1) (continuous_mollStep ker n c1)
+        (hasCompactSupport_mollStep ker n s1)
   have i2 : Integrable fun x => pd 0 Ψ x * cW0 G' H' x + pd 1 Ψ x * cW1 G' H' x -
       pd 0 Ψ x * mollStep ker n (cW0 G H) x := i01.sub j0
   have eD : ∫ x, (pd 0 Ψ x * (cW0 G' H' x - mollStep ker n (cW0 G H) x) +
@@ -385,7 +387,7 @@ theorem abs_charge1_le (ker : Kernel) (n : ℕ) {G H : E2 → ℝ} (hG : ContDif
 /-- [CC] Lemma 4.3(iii), finite version (exact telescoping):
 `Q_m(F) = Σ_{m ≤ n < N} P_{[m,n)} Q'_n(F_{n+1}, F_{n+1})`, `F_n = P_{[n,N)} F`. -/
 theorem charge_eq_sum (ker : Kernel) {m N : ℕ} (hmN : m ≤ N) {F : E2 → ℝ} (hF : ContDiff ℝ 2 F)
-    (hFc : HasCompactSupport F) :
+    (_hFc : HasCompactSupport F) :
     charge ker m N F = fun x => ∑ n ∈ Finset.Ico m N,
       Pm ker m n (charge1 ker n (Pm ker (n + 1) N F) (Pm ker (n + 1) N F)) x :=
   charge_eq_sum_aux ker hF N (N - m) m (by omega)

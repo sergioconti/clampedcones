@@ -198,7 +198,7 @@ theorem eA_eq (v : Fin 3 → E2 → ℝ) (x₀ : E2) {R s : ℝ} (hR : 0 < R) (h
     rw [div_lt_div_iff₀ (by positivity) hs]; nlinarith
   simp [eA, rampUp_eq_one hlt hx0, rampDown_eq_one hx]
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 1000000 in -- a long proof with many constants
 /-- **The membrane part**: `∫ e² ≤ ∫_{B₁ ∖ B̄_R(x₀)} dist²(Du, O(2,3))`. -/
 theorem integral_eA_sq_le (hu : AdmissibleN C u) (hv : ∀ α, ContDiff ℝ 2 (v α))
     (hvu : ∀ α x, 7 / 4 * R < ‖x - x₀‖ → v α x = u α x) (hR : 0 < R)

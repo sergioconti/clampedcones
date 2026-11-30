@@ -93,7 +93,7 @@ theorem glue_rescale (C : NLCone) (M : ℝ) : ∃ K, 0 ≤ K ∧ ∀ ε : ℝ, 0
   · -- admissibility
     have hrx : 1 + 2 * ε ≤ ‖r • x‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr0]; nlinarith
-    show r⁻¹ * glue (etaL ε) (u α) (yt α) (r • x) = C.y α x
+    change r⁻¹ * glue (etaL ε) (u α) (yt α) (r • x) = C.y α x
     rw [glue, etaL_eq_zero hε hrx, zero_mul, add_zero,
       (hytev α (by linarith : 1 / 2 < ‖r • x‖)).eq_of_nhds, C.y_homog α r hr0 x]
     field_simp

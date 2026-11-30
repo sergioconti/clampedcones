@@ -211,7 +211,9 @@ theorem continuous_cross3 {X : Type*} [TopologicalSpace X] {f g : X → E3} (hf 
   have hd : ∀ i, Continuous fun x => g x i := fun i => (PiLp.continuous_apply 2 _ i).comp hg
   unfold cross3
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => ?_)
-  fin_cases i <;> simp <;> fun_prop
+  fin_cases i <;> simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta,
+      Matrix.cons_val_zero, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk, Matrix.cons_val] <;>
+      fun_prop
 
 /-- Derivatives of `ℝ³`-valued curves, by components. -/
 theorem hasDerivAt_e3 {f : ℝ → E3} {v : E3} {θ : ℝ}
@@ -251,7 +253,9 @@ theorem cross3_zero (a : E3) : cross3 a 0 = 0 := by
 theorem continuous_circ' : Continuous circ := by
   unfold circ
   exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by
-    fin_cases i <;> simp <;> fun_prop)
+    fin_cases i <;> simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue,
+        Matrix.cons_val_zero, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+        fun_prop)
 
 /-! ### Plate cones -/
 

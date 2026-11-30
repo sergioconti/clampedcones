@@ -192,7 +192,8 @@ theorem abs_err_pt_le (hF : FieldC b₀ Zc CG CL Cb) (hS : Setup ker U N mstar M
       have hH := hS.hess_le hm hx0
       have hH' : hessSqU (PmF ker m N U) x ≤ cAmp ker ^ 2 * Mt / epsM m ^ 2 := by
         rw [le_div_iff₀ (by positivity)]; linarith
-      calc hessSqU (PmF ker m N U) x ≤ cAmp ker ^ 2 * Mt / epsM m ^ 2 * 1 := by rw [mul_one]; exact hH'
+      calc hessSqU (PmF ker m N U) x ≤ cAmp ker ^ 2 * Mt / epsM m ^ 2 * 1 := by
+            rw [mul_one]; exact hH'
         _ ≤ cAmp ker ^ 2 * Mt / epsM m ^ 2 *
             (16 * (2 * metP0 ker U m N x + 8 * (cAmp ker * V) ^ 2)) :=
           mul_le_mul_of_nonneg_left h2 (by positivity)

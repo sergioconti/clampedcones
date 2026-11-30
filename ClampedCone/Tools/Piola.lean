@@ -255,7 +255,8 @@ theorem integral_mul_cofForm {φ G H : E2 → ℝ} (hφ : ContDiff ℝ 1 φ) (hG
           (((hc1 0).abs).add (hc1 1).abs)
   -- integrability of the pieces of `E u`
   have iA : ∀ {u : E2 → ℝ}, ContDiff ℝ 2 u → Integrable fun x => φ x * (2 * cofForm u H x) :=
-    fun hu => (cφ.mul ((continuous_cofForm hu hH).const_smul (2 : ℝ))).integrable_of_hasCompactSupport
+    fun hu =>
+      (cφ.mul ((continuous_cofForm hu hH).const_smul (2 : ℝ))).integrable_of_hasCompactSupport
       ((hasCompactSupport_cofForm hHc).smul_left (f := fun _ => (2 : ℝ))).mul_left
   have iB : ∀ {u : E2 → ℝ}, ContDiff ℝ 2 u →
       Integrable fun x => pd 0 φ x * cW0 u H x + pd 1 φ x * cW1 u H x := fun hu =>

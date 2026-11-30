@@ -72,7 +72,8 @@ theorem charge_sumM (ker : Kernel) {b : E2 → E2} {Z : ℝ} (hZ : ∀ p, |rotB 
   refine ⟨Z * Cc, by positivity, fun {U} hU hUc N J k₁ hJN => ?_⟩
   set A : ℕ → E2 → ℝ := fun m x => |charge ker m N U x|
   have hA : ∀ m, Continuous (A m) := fun m => (Charge.continuous_charge' ker m N hU).abs
-  have hAc : ∀ m, HasCompactSupport (A m) := fun m => (Charge.hasCompactSupport_charge' ker m N hUc).abs
+  have hAc : ∀ m, HasCompactSupport (A m) := fun m =>
+      (Charge.hasCompactSupport_charge' ker m N hUc).abs
   have hA0 : ∀ m x, 0 ≤ A m x := fun m x => abs_nonneg _
   set θ : ℕ → E2 → ℝ := fun m x => thetaSumM (fun _ _ => 1) J k₁ m x
   have hθ : ∀ m x, θ m x ≤ 1 := fun m x =>

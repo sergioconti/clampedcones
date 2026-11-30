@@ -65,10 +65,12 @@ theorem memLp_Ybar {h : ℝ} (hh : 0 < h) {y : Fin 3 → E3s → ℝ} {Dy : Fin 
     (H : Hyp h y Dy) (α : Fin 3) (i : Fin 2) :
     MemLp (Ybar h Dy α i) 2 (volume.restrict (ball (0 : E2) 2)) := by
   have := memLp_thicknessAvg (m := 2) (Ω' := ball (0 : E2) 2) (a := -(h / 2)) (b := h / 2)
-    (by linarith) (p := 2) one_le_two (by rw [ENNReal.ofReal_ofNat]; exact H.memD α (Fin.castSucc i))
+    (by linarith) (p := 2) one_le_two
+        (by rw [ENNReal.ofReal_ofNat]; exact H.memD α (Fin.castSucc i))
   simpa [Ybar] using this
 
-theorem integrableOn_ball_of_memLp {F : E2 → ℝ} (hF : MemLp F 2 (volume.restrict (ball (0 : E2) 2))) :
+theorem integrableOn_ball_of_memLp {F : E2 → ℝ}
+    (hF : MemLp F 2 (volume.restrict (ball (0 : E2) 2))) :
     IntegrableOn F (ball (0 : E2) 2) := by
   have : IsFiniteMeasure (volume.restrict (ball (0 : E2) 2)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact measure_ball_lt_top⟩
@@ -182,7 +184,8 @@ theorem pd_uM_fun {h : ℝ} (hh : 0 < h) {y : Fin 3 → E3s → ℝ} {Dy : Fin 3
 theorem kh_far {h : ℝ} (hh : 0 < h) : ∀ v : E2, h / 2 ≤ ‖v‖ → kh ker h v = 0 :=
   fun _ hv => kh_eq_zero ker hh (by linarith)
 
-theorem pd_kh_far {h : ℝ} (hh : 0 < h) (j : Fin 2) : ∀ v : E2, h / 2 ≤ ‖v‖ → pd j (kh ker h) v = 0 :=
+theorem pd_kh_far {h : ℝ} (hh : 0 < h) (j : Fin 2) :
+    ∀ v : E2, h / 2 ≤ ‖v‖ → pd j (kh ker h) v = 0 :=
   fun _ hv => pd_eq_zero_of_far (fun _ hw => kh_eq_zero ker hh hw) j (by linarith)
 
 /-- `∂ᵢu = ∂ᵢy_R + kh * (∂ᵢȳ - ∂ᵢy_R)` near `B₂`. -/

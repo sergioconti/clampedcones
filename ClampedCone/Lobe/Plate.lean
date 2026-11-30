@@ -241,7 +241,8 @@ theorem sq_lobeN_le {b : E6 → E6} {B : ℝ} (hB : ∀ ι p, |bc6 b ι p| ≤ B
   calc lobeN b η U ^ 2 = |lobeN b η U| ^ 2 := (sq_abs _).symm
     _ ≤ (√12 * B * L * ∫ x in T, √(hessSqU U x)) ^ 2 :=
         pow_le_pow_left₀ (abs_nonneg _) habs 2
-    _ = 12 * B ^ 2 * L ^ 2 * (∫ x in T, √(hessSqU U x)) ^ 2 := by rw [mul_pow, mul_pow, mul_pow, h12]
+    _ = 12 * B ^ 2 * L ^ 2 * (∫ x in T, √(hessSqU U x)) ^ 2 := by
+        rw [mul_pow, mul_pow, mul_pow, h12]
     _ ≤ 12 * B ^ 2 * L ^ 2 * (volume.real T * ∫ x in T, hessSqU U x) :=
         mul_le_mul_of_nonneg_left hcsq (by positivity)
     _ = _ := by ring
@@ -366,7 +367,8 @@ theorem segDotN'_eq {b : E6 → E6} (hb : ContDiff ℝ 1 b) {V Z : Fin 3 → E2 
   have h3 : omegaN b p DZ W = A - C := by
     simp only [omegaN, sub_mul, Finset.sum_sub_distrib, A, C]
   simp only [segDotN', hc, Finset.sum_add_distrib]
-  change ∑ ι : Idx, dbzN b Z ι p x * W ι + _ = ∑ ι : Idx, (∑ κ : Idx, pd6 κ (bc6 b ι) p * W κ) * DZ ι
+  change ∑ ι : Idx, dbzN b Z ι p x * W ι + _ =
+    ∑ ι : Idx, (∑ κ : Idx, pd6 κ (bc6 b ι) p * W κ) * DZ ι
     + _ + omegaN b p DZ W
   rw [h1, h2, h3]; ring
 

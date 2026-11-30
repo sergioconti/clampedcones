@@ -461,7 +461,7 @@ theorem glue_classical (C : NLCone) {x₀ : E2} {R : ℝ} (hR : 0 < R)
     fun α x hx => ?_⟩, fun h hh => ?_⟩
   · have hrx : 1 + 2 * t ≤ ‖r • x‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr0]; nlinarith
-    show r⁻¹ * glue (etaL t) (f α) (C.yR α) (r • x) = C.y α x
+    change r⁻¹ * glue (etaL t) (f α) (C.yR α) (r • x) = C.y α x
     rw [glue, etaL_eq_zero ht hrx, zero_mul, add_zero,
       (show C.yR α =ᶠ[𝓝 (r • x)] C.y α from
         gReg_eventually _ (by linarith : 1 / 2 < ‖r • x‖)).eq_of_nhds, C.y_homog α r hr0 x]

@@ -116,7 +116,8 @@ theorem nGrad_sub_mul_le {u v : E2 → ℝ} (hu : Differentiable ℝ u) (hv : Di
 theorem lobe_sub_etaM {b : E2 → E2} (hb : ContDiff ℝ 1 b) {u : E2 → ℝ} (hu : ContDiff ℝ 3 u)
     (k : ℕ) : lobe b (etaR (k + 1)) u - lobe b (etaR k) u =
       -∫ x, muR k x * (rotB b (gradV u x) * hessDet u x) := by
-  have h1 := lobe_eq hb hu ((contDiff_etaR (k + 1)).of_le (by simp)) (hasCompactSupport_etaR (k + 1))
+  have h1 := lobe_eq hb hu ((contDiff_etaR (k + 1)).of_le (by simp))
+      (hasCompactSupport_etaR (k + 1))
   have h0 := lobe_eq hb hu ((contDiff_etaR k).of_le (by simp)) (hasCompactSupport_etaR k)
   have hc : Continuous fun x => rotB b (gradV u x) * hessDet u x := by
     have hu2 : ContDiff ℝ 2 u := hu.of_le (by norm_num)
@@ -254,7 +255,7 @@ theorem abs_refM_le (ker : Kernel) {b : E2 → E2} (hb : ContDiff ℝ 1 b) {B B'
       simp [nGrad, h0]
     · have hη1 : nGrad (etaR (k + 1)) x ≤ 4 * M / ρ := by
         have e : M / epsM (k + 1) = 2 * M / ρ := by
-          show M / epsM (k + 1) = 2 * M / epsM k
+          change M / epsM (k + 1) = 2 * M / epsM k
           rw [epsM_succ, div_div_eq_mul_div]; ring
         have h0 := hM (k + 1) 0 x; have h1 := hM (k + 1) 1 x
         rw [e] at h0 h1
@@ -282,7 +283,8 @@ theorem abs_refM_le (ker : Kernel) {b : E2 → E2} (hb : ContDiff ℝ 1 b) {B B'
         (pd 0 (pd a u) x ^ 2 + pd 1 (pd a u) x ^ 2) := fun a =>
     setIntegral_sq_sub_mollStep_le ker m (contDiff_one_pd hu2 a) (hasCompactSupport_pd huc a) hTm
   have iA : ∀ a, Integrable fun x => pd 0 (pd a u) x ^ 2 + pd 1 (pd a u) x ^ 2 := fun a =>
-    (((continuous_pd_pd hu2 0 a).pow 2).add ((continuous_pd_pd hu2 1 a).pow 2)).integrable_of_hasCompactSupport
+    (((continuous_pd_pd hu2 0 a).pow 2).add
+        ((continuous_pd_pd hu2 1 a).pow 2)).integrable_of_hasCompactSupport
       (HasCompactSupport.intro huc fun x hx => by simp [pd_pd_eq_zero_of_notMem_tsupport hx])
   have hsumA : (∫ x in thickening (ε / 4) (annT k), (pd 0 (pd 0 u) x ^ 2 + pd 1 (pd 0 u) x ^ 2)) +
       ∫ x in thickening (ε / 4) (annT k), (pd 0 (pd 1 u) x ^ 2 + pd 1 (pd 1 u) x ^ 2) =

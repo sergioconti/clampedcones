@@ -242,7 +242,7 @@ theorem admissibleN_uH (C : NLCone) {h : ℝ} (hh : 0 < h) (h2 : h < 1 / 2) :
   have hn : 1 / 2 ≤ ‖h⁻¹ • x‖ := by
     rw [norm_smul, norm_inv, Real.norm_eq_abs, abs_of_pos hh, inv_mul_eq_div, le_div_iff₀ hh]
     linarith
-  simp only [uH, ycReg, gReg_eq hn, sub_zero, one_mul, C.y_homog α _ (inv_pos.2 hh)]
+  simp only [uH, ycReg, gReg_eq hn, C.y_homog α _ (inv_pos.2 hh)]
   field_simp
 
 theorem pd_uH (C : NLCone) {h : ℝ} (hh : h ≠ 0) (α : Fin 3) (a : Fin 2) :

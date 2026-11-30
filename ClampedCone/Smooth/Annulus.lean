@@ -73,7 +73,7 @@ theorem plate_annulus_lower (hS : ∀ θ, ‖Γ θ‖ = 1) (hsp : ∀ θ, ‖der
     intro α x hx
     have hx0 : x ≠ 0 := by rintro rfl; simp at hx
     refine ⟨?_, fun i => ?_⟩
-    · show u x α = ucC Γ α x
+    · change u x α = ucC Γ α x
       rw [hcirc x hx, ucC_eq]
       set θ := Complex.arg (toC x)
       change u (er θ) α = cone Γ (er θ) α
@@ -81,7 +81,7 @@ theorem plate_annulus_lower (hS : ∀ θ, ‖Γ θ‖ = 1) (hsp : ∀ θ, ‖der
     · have hdu := differentiableAt_of_contDiffOn hUo hu two_ne_zero (hxU x hx)
       have hDu : fderiv ℝ u x = fderiv ℝ (cone Γ) x := by
         rw [hcirc x hx]; exact fderiv_eq_of_clamped hΓ hper hbc _
-      show ClampedConeStatement.pd i (fun y => u y α) x =
+      change ClampedConeStatement.pd i (fun y => u y α) x =
         ClampedConeStatement.pd i (ucC Γ α) x
       rw [pd_component hdu, ucC_eq, pd_component (hdc x hx0), hDu]
   have key := H h hh h1 x₀ R hhR hball (fun α y => u y α) U hUo hAU

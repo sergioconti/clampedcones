@@ -153,7 +153,8 @@ theorem pd_conv_kernel (hK : ContDiff ℝ 1 K) (hKc : HasCompactSupport K) {g : 
   have h := hKc.hasFDerivAt_convolution_right (ContinuousLinearMap.mul ℝ ℝ)
     (hg.locallyIntegrable (μ := volume)) hK x
   unfold pd
-  rw [e, h.fderiv, convolution_precompR_apply _ (hg.locallyIntegrable (μ := volume)) (hKc.fderiv (𝕜 := ℝ))
+  rw [e, h.fderiv, convolution_precompR_apply _ (hg.locallyIntegrable (μ := volume))
+      (hKc.fderiv (𝕜 := ℝ))
     (hK.continuous_fderiv one_ne_zero), convolution_def]
   congr 1
   funext y
@@ -259,7 +260,7 @@ theorem abs_integral_kernel_le (hK : Continuous K) (hKc : HasCompactSupport K)
           refine integral_mono_of_nonneg (Eventually.of_forall fun y => abs_nonneg _) hint
             (Eventually.of_forall fun y => ?_)
           have hb := hfb y
-          show |K (x - y) * f y| ≤ t * c ^ 2 / 2 * (K (x - y) * ∑ i, Y i y ^ 2) +
+          change |K (x - y) * f y| ≤ t * c ^ 2 / 2 * (K (x - y) * ∑ i, Y i y ^ 2) +
             1 / (2 * t) * (K (x - y) * ∑ k, Z k y ^ 2)
           rw [abs_mul, abs_of_nonneg (hK0 _)]
           have hK := hK0 (x - y)

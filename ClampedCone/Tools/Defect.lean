@@ -58,7 +58,8 @@ theorem defect_eq (ker : Kernel) {m N : ℕ} (h : m < N) {F : E2 → ℝ} (hF : 
     rw [hFm, hessSq_eq_sum]
     exact Finset.sum_congr rfl fun ι _ => by rw [hessF_mollStep ker m hG]
   unfold defect
-  rw [show hessSq (Pm ker m N F) = _ from funext e1, show hessSq G = _ from funext (hessSq_eq_sum G),
+  rw [show hessSq (Pm ker m N F) = _ from funext e1,
+    show hessSq G = _ from funext (hessSq_eq_sum G),
     show varW ker m (hessF G) = _ from funext (varW_eq ker m cA)]
   beta_reduce
   have i1 : Integrable fun x => mollStep ker m (fun y => ∑ i, hessF G i y ^ 2) x :=
@@ -127,7 +128,8 @@ theorem sq_pd_mollStep_le (ker : Kernel) {Gl : ℝ} (hGl0 : 0 ≤ Gl)
     have hg : ‖fderiv ℝ K z‖ ^ 2 ≤ C * K z := hGl m z
     have hpd : |pd i K z| ≤ ‖fderiv ℝ K z‖ := by
       unfold pd
-      calc |fderiv ℝ K z (EuclideanSpace.single i 1)| = ‖fderiv ℝ K z (EuclideanSpace.single i 1)‖ :=
+      calc |fderiv ℝ K z (EuclideanSpace.single i 1)| =
+          ‖fderiv ℝ K z (EuclideanSpace.single i 1)‖ :=
             (Real.norm_eq_abs _).symm
         _ ≤ ‖fderiv ℝ K z‖ * ‖EuclideanSpace.single i (1 : ℝ)‖ := ContinuousLinearMap.le_opNorm _ _
         _ = ‖fderiv ℝ K z‖ := by rw [PiLp.norm_single, norm_one, mul_one]
@@ -155,14 +157,15 @@ theorem sq_pd_mollStep_le (ker : Kernel) {Gl : ℝ} (hGl0 : 0 ≤ Gl)
   have key : ∀ t : ℝ, 0 < t → |∫ y, pd i K (x - y) * (A y - a)| ≤
       (t * (C * (r ^ 2 * π)) + V / t) / 2 := by
     intro t ht
-    have hint : Integrable fun y => t / 2 * (C * χ (x - y)) + 1 / (2 * t) * (K (x - y) * (A y - a) ^ 2) :=
+    have hint : Integrable fun y => t / 2 * (C * χ (x - y)) + 1 / (2 * t) *
+        (K (x - y) * (A y - a) ^ 2) :=
       (iχ.const_mul C).const_mul _ |>.add (iV.const_mul _)
     calc |∫ y, pd i K (x - y) * (A y - a)| ≤ ∫ y, |pd i K (x - y) * (A y - a)| :=
           abs_integral_le_integral_abs
       _ ≤ ∫ y, (t / 2 * (C * χ (x - y)) + 1 / (2 * t) * (K (x - y) * (A y - a) ^ 2)) := by
           refine integral_mono_of_nonneg (Eventually.of_forall fun y => abs_nonneg _) hint
             (Eventually.of_forall fun y => ?_)
-          show |pd i K (x - y) * (A y - a)| ≤
+          change |pd i K (x - y) * (A y - a)| ≤
             t / 2 * (C * χ (x - y)) + 1 / (2 * t) * (K (x - y) * (A y - a) ^ 2)
           have hχ0 : 0 ≤ χ (x - y) := by
             simp only [χ]; exact indicator_nonneg (fun _ _ => zero_le_one) _
@@ -218,7 +221,7 @@ theorem defect_ii (ker : Kernel) {Gl : ℝ} (hGl0 : 0 ≤ Gl)
   refine integral_mono_of_nonneg (Eventually.of_forall fun x => by positivity)
     ((integrable_varW ker m (continuous_hessF hG) (hasCompactSupport_hessF hGc)).const_mul _)
     (Eventually.of_forall fun x => ?_)
-  show epsM m ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
+  change epsM m ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2,
       pd i (pd j (pd k (Pm ker m N F))) x ^ 2 ≤ Gl * π / 8 * varW ker m (hessF G) x
   have e : ∀ i j k : Fin 2, pd i (pd j (pd k (Pm ker m N F))) x =
       pd i (mollStep ker m (hessF G (j, k))) x := fun i j k => by
@@ -268,8 +271,8 @@ theorem defect_nonneg (ker : Kernel) (m N : ℕ) {F : E2 → ℝ} (hF : ContDiff
   · unfold defect; rw [Pm_of_le ker (by omega : N ≤ m + 1), Pm_of_le ker h]; simp
 
 /-- [CC] Lemma 4.4(i), finite version: `Σ_{m₀ ≤ m < N} δ_m = ‖D²F‖² - ‖D²F_{m₀}‖² ≤ ‖D²F‖²`. -/
-theorem sum_defect_le (ker : Kernel) (m₀ N : ℕ) {F : E2 → ℝ} (hF : ContDiff ℝ 2 F)
-    (hFc : HasCompactSupport F) :
+theorem sum_defect_le (ker : Kernel) (m₀ N : ℕ) {F : E2 → ℝ} (_hF : ContDiff ℝ 2 F)
+    (_hFc : HasCompactSupport F) :
     ∑ m ∈ Finset.Ico m₀ N, defect ker m N F ≤ ∫ x, hessSq F x := by
   set f : ℕ → ℝ := fun k => ∫ x, hessSq (Pm ker (m₀ + k) N F) x
   rw [Finset.sum_Ico_eq_sum_range]
@@ -294,7 +297,8 @@ theorem defect_bounds (ker : Kernel) : ∃ CF, 0 ≤ CF ∧ ∀ {F : E2 → ℝ}
     (m + 1 < N → ∫ x, ∑ i : Fin 2, (pd i (Pm ker (m + 1) N F) x - pd i (Pm ker m N F) x) ^ 2 ≤
         CF * epsM m ^ 2 * defect ker (m + 1) N F) := by
   obtain ⟨Gl, hGl0, hGl⟩ := ker.glaeser
-  refine ⟨Gl * π / 8, by positivity, fun {F} hF hFc {m N} => ⟨fun h => defect_ii ker hGl0 hGl hF hFc h,
+  refine ⟨Gl * π / 8, by positivity, fun {F} hF hFc {m N} =>
+      ⟨fun h => defect_ii ker hGl0 hGl hF hFc h,
     fun h => ?_, fun h => ?_⟩⟩
   · -- (iii)
     set G := Pm ker (m + 1) N F
@@ -373,7 +377,7 @@ theorem defect_bounds (ker : Kernel) : ∃ CF, 0 ≤ CF ∧ ∀ {F : E2 → ℝ}
 
 /-- The finest band: `‖D²F - D²F_{N-1}‖² = r_N(F)`. -/
 theorem finest_band_eq (ker : Kernel) {N : ℕ} (hN : 0 < N) {F : E2 → ℝ} (hF : ContDiff ℝ 2 F)
-    (hFc : HasCompactSupport F) :
+    (_hFc : HasCompactSupport F) :
     ∫ x, ∑ ι, (hessF F ι x - hessF (Pm ker (N - 1) N F) ι x) ^ 2 = finestRem ker N F := by
   have e : Pm ker (N - 1) N F = mollStep ker (N - 1) F := by
     rw [Pm_of_lt ker (by omega : N - 1 < N), Pm_of_le ker (by omega : N ≤ N - 1 + 1)]

@@ -151,7 +151,8 @@ theorem avg_ext (h : AdmissibleN C u) {Cd : ℝ} (hCd : ∀ x : E2, 1 ≤ ‖x�
     have j1 : IntegrableOn (fun _ : E2 => 4 + 2 * Cd) (ball x r) :=
       integrableOn_const (volume_ball_ne_top x r)
     have j2 : IntegrableOn (fun y => 2 * D2 u y) (ball x r) := (hB hD2c).const_mul 2
-    calc ∫ y in ball x r, ∑ ι, gradF (extU u) ι y ^ 2 ≤ ∫ y in ball x r, (4 + 2 * Cd + 2 * D2 u y) :=
+    calc ∫ y in ball x r, ∑ ι, gradF (extU u) ι y ^ 2 ≤ ∫ y in ball x r,
+        (4 + 2 * Cd + 2 * D2 u y) :=
           setIntegral_mono_on (hB hf) (j1.add j2) measurableSet_ball fun y _ =>
             (gradF_ext_sq_le h hCd y).1
       _ = (4 + 2 * Cd) * volume.real (ball x r) + 2 * ∫ y in ball x r, D2 u y := by
@@ -258,6 +259,6 @@ theorem cone_lam {b₀ : E3 → E3} {lam : ℝ}
       (∀ α, ∀ x : E2, 1 / 2 < ‖x‖ → ‖x‖ < 3 → U α x = C.y α x) →
         lobeN (bP b₀) (etaR 0) U = lam) :
     lobeN (bP b₀) (etaR 0) C.yR = lam :=
-  hlam C.yR (fun α => C.contDiff_yR α) fun α x h1 _ => (gReg_eventually (C.y α) h1).eq_of_nhds
+  hlam C.yR (fun α => C.contDiff_yR α) fun α _x h1 _ => (gReg_eventually (C.y α) h1).eq_of_nhds
 
 end ClampedCone.Plate

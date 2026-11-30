@@ -61,7 +61,9 @@ theorem integral_polar {F : E2 → ℝ} (hF : Continuous F)
     have : Continuous circ := by
       unfold circ
       exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by
-        fin_cases i <;> simp <;> fun_prop)
+        fin_cases i <;> simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue,
+            Matrix.cons_val_zero, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+            fun_prop)
     exact this.comp continuous_snd
   have hbox : IntegrableOn (fun p : ℝ × ℝ => p.1 * F (p.1 • circ p.2))
       (Icc (-4 : ℝ) 4 ×ˢ Icc (-π) π) (volume.prod volume) := by

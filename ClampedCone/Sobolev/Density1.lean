@@ -351,7 +351,8 @@ theorem lintegral_ball_comp_smul {r : ℝ} (hr : 0 < r) (F : E2 → ℝ≥0∞) 
     · rw [indicator_of_notMem hx, indicator_of_notMem (fun h => hx (hmem.1 h))]
   rw [← lintegral_indicator measurableSet_ball, ← lintegral_indicator measurableSet_ball]
   simp_rw [hind]
-  rw [← lintegral_map_equiv _ e.toMeasurableEquiv, hmap, lintegral_smul_measure, abs_of_pos (by positivity)]
+  rw [← lintegral_map_equiv _ e.toMeasurableEquiv, hmap, lintegral_smul_measure, abs_of_pos
+      (by positivity)]
   rfl
 
 /-- Volume of the annulus `B_b ∖ B_a`. -/

@@ -101,7 +101,8 @@ theorem abs_pd_Pm_le (ker : Kernel) {m N : ℕ} (h : m < N) {A : E2 → ℝ}
     obtain ⟨hs, -⟩ := hΩ m N
     have hc := hasCompactSupport_OmK ker m N
     refine Continuous.integrable_of_hasCompactSupport
-      (((hs.continuous_fderiv (by simp)).norm).mul (hA.comp (continuous_const.sub continuous_id)).abs)
+      (((hs.continuous_fderiv (by simp)).norm).mul
+          (hA.comp (continuous_const.sub continuous_id)).abs)
       ((hc.fderiv (𝕜 := ℝ)).norm.mul_right)
   · simp only
     rw [abs_mul, mul_comm]
@@ -294,7 +295,8 @@ theorem continuous_varB {ι : Type*} [Fintype ι] (m : ℕ) {φ : ι → E2 → 
   have s1 : HasCompactSupport fun y => φ i y ^ 2 :=
     (hφc i).comp_left (g := fun t : ℝ => t ^ 2) (by simp)
   have h1 : Continuous fun x => ∫ y in ball x r, φ i y ^ 2 := continuous_setIntegral_ball r c1 s1
-  have h2 : Continuous fun x => ∫ y in ball x r, φ i y := continuous_setIntegral_ball r (hφ i) (hφc i)
+  have h2 : Continuous fun x => ∫ y in ball x r, φ i y := continuous_setIntegral_ball r (hφ i)
+      (hφc i)
   have h3 : Continuous (ballAvg m (φ i)) := continuous_ballAvg m (hφ i) (hφc i)
   have h4 : Continuous fun x => 2 * ballAvg m (φ i) x * ∫ y in ball x r, φ i y :=
     (continuous_const.mul h3).mul h2

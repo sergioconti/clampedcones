@@ -48,7 +48,7 @@ noncomputable section
 
 namespace ClampedCone
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 2000000 in -- a long proof with many constants
 theorem nl_lower_bound_lobe (C : NLCone) {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀)
     (hb₀c : HasCompactSupport b₀)
     (hrad : ∀ e : E3, 1 / 2 ≤ ‖e‖ → ‖e‖ ≤ 3 → cross3 (curl3 b₀ e) e = 0)
@@ -127,7 +127,8 @@ theorem nl_lower_bound_lobe (C : NLCone) {b₀ : E3 → E3} (hb₀ : ContDiff �
       (4 : ℝ) ^ (kOne h + jTwo h) ≤ h ^ (-(5 / 4 : ℝ)) ∧
       (1 / 2 : ℝ) ^ jOne C₂ h ≤ 1 / 8) ∧ L₀ ≤ log (1 / h) ∧
       |log h * h ^ (1 / 4 : ℝ) - 0| < η₀ ∧ h ∈ Ioo (0 : ℝ) 1 :=
-    (scales_eventually (by linarith : (1 : ℝ) ≤ C₂)).and ((hT.eventually (eventually_ge_atTop L₀)).and
+    (scales_eventually (by linarith : (1 : ℝ) ≤ C₂)).and
+        ((hT.eventually (eventually_ge_atTop L₀)).and
       (((Metric.tendsto_nhds.1 hlog) η₀ hη₀).and (Ioo_mem_nhdsGT one_pos)))
   obtain ⟨h₀, hh₀, hP⟩ := exists_h0 hev
   refine ⟨c, hc, h₀, hh₀, fun h hh hhh₀ u hadm => ?_⟩
@@ -239,13 +240,15 @@ theorem nl_lower_bound_lobe (C : NLCone) {b₀ : E3 → E3} (hb₀ : ContDiff �
   have hQσ : Q ≤ 2 * (σ * L) := by linarith
   have hQL : Q ≤ 2 * L := by have := mul_le_mul_of_nonneg_right hσ1 hL0.le; linarith
   have hQsum : ∑ α, ∫ x, hessSq (U α) x = Q := by
-    rw [← integral_finsetSum _ fun α _ => (continuous_hessSq (hU2 α)).integrable_of_hasCompactSupport
+    rw [← integral_finsetSum _ fun α _ =>
+        (continuous_hessSq (hU2 α)).integrable_of_hasCompactSupport
       (hasCompactSupport_hessSq (hUc α))]
     rfl
   -- the scales
   have hj1s : epsM j₁ ≤ 1 / 16 := by
     have : 1 / (C₂ * L) ≤ 1 / 16 := by
-      rw [div_le_div_iff₀ (by positivity) (by norm_num)]; have := mul_le_mul hC₂ hL1 (by norm_num) (by linarith); linarith
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]; have := mul_le_mul hC₂ hL1 (by norm_num)
+          (by linarith); linarith
     exact hj1L.trans this
   have hεj : ∀ j, j₁ ≤ j → epsM j ≤ 1 / (C₂ * L) := fun j hj => (epsM_anti hj).trans hj1L
   have hCLc : ∀ j, j₁ ≤ j → CL * cEta * epsM j * Q ≤ 2 * (CL * cEta) / C₂ := fun j hj => by
@@ -362,7 +365,8 @@ theorem nl_lower_bound_lobe (C : NLCone) {b₀ : E3 → E3} (hb₀ : ContDiff �
     have := mul_le_mul_of_nonneg_left (show 2 * log 2 ≤ 2 by linarith) hk0
     linarith
   have hfin' : 9 / 64 * lam ^ 2 * ((k₁ : ℝ) + 1) ≤ B' * Q := by
-    have : 39 * Cb * cEta ^ 2 * Q ≤ B' * Q := mul_le_mul_of_nonneg_right (by simp only [B']; linarith) hQ0
+    have : 39 * Cb * cEta ^ 2 * Q ≤ B' * Q := mul_le_mul_of_nonneg_right
+        (by simp only [B']; linarith) hQ0
     linarith
   have hc₀L : c₀ * L ≤ Iu + Cext := by
     have h1 : 9 / 128 * lam ^ 2 * L ≤ B' * Q := by

@@ -79,7 +79,7 @@ theorem volume_ball_le (r : ℝ) (hr : 0 ≤ r) :
   rw [Rigidity.volume_cube, ← ENNReal.ofReal_pow (by positivity)]
   congr 1; ring
 
-theorem volume_cylinder (Ω : Set E2) {a b : ℝ} (hab : a ≤ b) :
+theorem volume_cylinder (Ω : Set E2) {a b : ℝ} (_hab : a ≤ b) :
     volume (Sobolev.cylinder Ω a b) = volume Ω * ENNReal.ofReal (b - a) := by
   rw [← (cylEquiv_measurePreserving (m := 2)).measure_preimage_equiv,
     preimage_cylEquiv_cylinder, Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Ioo]

@@ -40,6 +40,7 @@ def sForm (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (p X Y : Euclide
 
 /-! ### The pullback: basic facts -/
 
+omit [DecidableEq κ] in
 /-- `Dfᵀ b₀(f) · V = b₀(f) · Df V`. -/
 theorem inner_pullback (f : EuclideanSpace ℝ ι → EuclideanSpace ℝ κ)
     (b₀ : EuclideanSpace ℝ κ → EuclideanSpace ℝ κ) (p V : EuclideanSpace ℝ ι) :
@@ -53,6 +54,7 @@ theorem inner_pullback (f : EuclideanSpace ℝ ι → EuclideanSpace ℝ κ)
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [pullback, PiLp.toLp_apply, RCLike.inner_apply, conj_trivial]
 
+omit [DecidableEq κ] in
 theorem contDiff_pullback {n m : WithTop ℕ∞} {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ κ}
     (hf : ContDiff ℝ n f) {b₀ : EuclideanSpace ℝ κ → EuclideanSpace ℝ κ} (hb₀ : ContDiff ℝ m b₀)
     (hmn : m + 1 ≤ n) : ContDiff ℝ m (pullback f b₀) := by
@@ -63,6 +65,7 @@ theorem contDiff_pullback {n m : WithTop ℕ∞} {f : EuclideanSpace ℝ ι → 
     (hb₀.comp hfm).inner ℝ (hd.clm_apply contDiff_const)
   exact (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι => ℝ)).symm.contDiff.comp (contDiff_pi.2 h)
 
+omit [DecidableEq κ] in
 /-- `Y · D(f^*b₀)(p)X = Db₀(f p)[Df X] · Df Y + b₀(f p) · D²f(p)[X, Y]`. -/
 theorem inner_fderiv_pullback {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ κ} (hf : ContDiff ℝ 2 f)
     {b₀ : EuclideanSpace ℝ κ → EuclideanSpace ℝ κ} (hb₀ : ContDiff ℝ 1 b₀)
@@ -88,12 +91,14 @@ theorem inner_fderiv_pullback {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ 
     map_zero, zero_add]
   ring
 
+omit [DecidableEq κ] in
 /-- Naturality. -/
 theorem sForm_pullback {f : EuclideanSpace ℝ ι → EuclideanSpace ℝ κ} (hf : ContDiff ℝ 2 f)
     {b₀ : EuclideanSpace ℝ κ → EuclideanSpace ℝ κ} (hb₀ : ContDiff ℝ 1 b₀)
     (p X Y : EuclideanSpace ℝ ι) :
     sForm (pullback f b₀) p X Y = sForm b₀ (f p) (fderiv ℝ f p X) (fderiv ℝ f p Y) := by
-  have hs := (hf.contDiffAt (x := p)).isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
+  have hs := (hf.contDiffAt (x := p)).isSymmSndFDerivAt
+      (by simp [minSmoothness_of_isRCLikeNormedField])
   unfold sForm
   rw [inner_fderiv_pullback hf hb₀, inner_fderiv_pullback hf hb₀, hs.eq X Y,
     real_inner_comm (fderiv ℝ f p Y), real_inner_comm (fderiv ℝ f p X)]

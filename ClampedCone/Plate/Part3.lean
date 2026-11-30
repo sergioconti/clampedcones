@@ -262,7 +262,7 @@ theorem psiT_eq_zero {k m : ℕ} {x : E2} (hx : x ∉ annT k) : psiT ker b₀ U 
   simp [psiT, (muR_eq_zero_of_notMem hx).1]
 
 theorem hasCompactSupport_psiT (k m : ℕ) : HasCompactSupport (psiT ker b₀ U N k m) :=
-  HasCompactSupport.intro (isCompact_annT k) fun x hx => psiT_eq_zero hx
+  HasCompactSupport.intro (isCompact_annT k) fun _x hx => psiT_eq_zero hx
 
 theorem abs_psiT_le (hF : FieldC b₀ Zc CG CL Cb) (hS : Setup ker U N mstar Mt e r₀) {k m : ℕ}
     (hk : 4 * r₀ ≤ epsM k) (hkm : epsM m ≤ epsM k / 4) (hm : m ≤ mstar) (x : E2) :
@@ -330,7 +330,7 @@ theorem setIntegral_hessSqU_Pm_le (ker : Kernel) (m N : ℕ) {V : Fin 3 → E2 �
   exact Finset.sum_le_sum fun α _ => setIntegral_hessSq_Pm_le ker m N (hV α) (hVc α) hY
 
 theorem setIntegral_hessSqU_mono {V : Fin 3 → E2 → ℝ} (hV : ∀ α, ContDiff ℝ 2 (V α))
-    (hVc : ∀ α, HasCompactSupport (V α)) {Y Y' : Set E2} (hY' : MeasurableSet Y') (h : Y ⊆ Y') :
+    (hVc : ∀ α, HasCompactSupport (V α)) {Y Y' : Set E2} (_hY' : MeasurableSet Y') (h : Y ⊆ Y') :
     ∫ x in Y, hessSqU V x ≤ ∫ x in Y', hessSqU V x :=
   setIntegral_mono_set (integrable_hessSqU hV hVc).integrableOn
     (Eventually.of_forall fun x => hessSqU_nonneg V x) (Eventually.of_forall h)

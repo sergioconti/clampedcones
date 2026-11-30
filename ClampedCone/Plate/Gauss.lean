@@ -36,7 +36,9 @@ theorem contDiff_curl3 {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀) : Cont
   unfold curl3
   refine (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.contDiff.comp
     (contDiff_pi.2 fun i => ?_)
-  fin_cases i <;> simp <;> exact (hpd _ _).sub (hpd _ _)
+  fin_cases i <;> simp only [Fin.isValue, Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta,
+      Matrix.cons_val_zero, Fin.mk_one, Matrix.cons_val_one, Fin.reduceFinMk, Matrix.cons_val] <;>
+      exact (hpd _ _).sub (hpd _ _)
 
 theorem contDiff_bP {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀) : ContDiff ℝ ∞ (bP b₀) :=
   contDiff_pullback (contDiff_NP (n := ∞)) hb₀ (by simp)
@@ -114,7 +116,8 @@ theorem pd_betaP_sub {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀) {U : Fin
     (((EuclideanSpace.proj c : E3 →L[ℝ] ℝ).contDiff.comp hb₀).differentiable (by simp))
   have hbf : ∀ c, Differentiable ℝ fun y => bc3 b₀ c (NP (gradU U y)) := fun c => by
     simp only [NP_gradU_eq']
-    exact (hbc c).comp (((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.differentiable).comp
+    exact (hbc c).comp (((PiLp.continuousLinearEquiv 2 ℝ
+        (fun _ : Fin 3 => ℝ)).symm.differentiable).comp
       (differentiable_pi.2 hνd))
   have hpp : ∀ i c, Differentiable ℝ (pd i (NcU U c)) := fun i c =>
     (contDiff_one_pd (hν c) i).differentiable one_ne_zero
@@ -195,7 +198,7 @@ theorem normSq_gradU_eq (U : Fin 3 → E2 → ℝ) (x : E2) :
 
 /-- [CC] Lemma 7.1 (Gauss formula): where `|DU|² ≤ 5`,
 `S(DU)[∂₁DU, ∂₂DU] = Z(DU) Det(U) + R` with `|R| ≤ C (|Dg|² + |D²U|² 1_{|n|<1/2})`. -/
-theorem gauss_formula {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀) (hb₀c : HasCompactSupport b₀)
+theorem gauss_formula {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀) (_hb₀c : HasCompactSupport b₀)
     (hrad : ∀ e : E3, 1 / 2 ≤ ‖e‖ → ‖e‖ ≤ 3 → cross3 (curl3 b₀ e) e = 0) :
     ∃ C, 0 ≤ C ∧ ∀ {U : Fin 3 → E2 → ℝ}, (∀ α, ContDiff ℝ 3 (U α)) → ∀ x : E2,
       ‖gradU U x‖ ^ 2 ≤ 5 →
@@ -243,7 +246,8 @@ theorem gauss_formula {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀) (hb₀c
     have hs0 : 0 ≤ s := Real.sqrt_nonneg _
     have hs2 : s ^ 2 = hessSqU U x := Real.sq_sqrt hH
     have hsv : ∀ a i, ‖sv U a i x‖ ≤ s := fun a i =>
-      (pow_le_pow_iff_left₀ (norm_nonneg _) hs0 two_ne_zero).1 (by rw [hs2]; exact normSq_sv_le U a i x)
+      (pow_le_pow_iff_left₀ (norm_nonneg _) hs0 two_ne_zero).1
+          (by rw [hs2]; exact normSq_sv_le U a i x)
     have hp := hsv 0 0
     have hq := hsv 0 1
     have hw := hsv 1 1

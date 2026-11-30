@@ -66,7 +66,7 @@ theorem pd_pd_cutΨ_eq_zero {y : E2} (hy : ‖y‖ ^ 2 < 2) (i j : Fin 2) :
   have h : pd j cutΨ =ᶠ[𝓝 y] fun _ => (0 : ℝ) := by
     filter_upwards [isOpen_lt_two.mem_nhds hy] with z hz
     exact pd_cutΨ_eq_zero hz j
-  show fderiv ℝ (pd j cutΨ) y _ = 0
+  change fderiv ℝ (pd j cutΨ) y _ = 0
   rw [h.fderiv_eq]; simp
 
 /-- Bounds for the derivatives of `Ψ` on `B̄₂`. -/

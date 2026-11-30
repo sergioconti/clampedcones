@@ -43,7 +43,8 @@ theorem contDiff_rotB' {b : E2 → E2} (hb : ContDiff ℝ ∞ b) : ContDiff ℝ 
   exact (contDiff_pd_smooth (h 1) 0).sub (contDiff_pd_smooth (h 0) 1)
 
 theorem contDiff_gradV_smooth {u : E2 → ℝ} (hu : ContDiff ℝ ∞ u) : ContDiff ℝ ∞ (gradV u) :=
-  ((contDiff_pd_smooth hu 0).smul contDiff_const).add ((contDiff_pd_smooth hu 1).smul contDiff_const)
+  ((contDiff_pd_smooth hu 0).smul contDiff_const).add
+      ((contDiff_pd_smooth hu 1).smul contDiff_const)
 
 theorem contDiff_rotB_gradV {b : E2 → E2} (hb : ContDiff ℝ ∞ b) {u : E2 → ℝ}
     (hu : ContDiff ℝ ∞ u) : ContDiff ℝ ∞ fun x => rotB b (gradV u x) :=
@@ -291,7 +292,8 @@ theorem abs_topM_le (ker : Kernel) {b : E2 → E2} (hb : ContDiff ℝ 1 b) {B B'
     exact setIntegral_sq_Pm_sub_le ker j N (contDiff_one_pd hU a) (hasCompactSupport_pd hUc a)
       hT.measurableSet
   have iA : ∀ a, Integrable fun x => pd 0 (pd a U) x ^ 2 + pd 1 (pd a U) x ^ 2 := fun a =>
-    (((continuous_pd_pd hU 0 a).pow 2).add ((continuous_pd_pd hU 1 a).pow 2)).integrable_of_hasCompactSupport
+    (((continuous_pd_pd hU 0 a).pow 2).add
+        ((continuous_pd_pd hU 1 a).pow 2)).integrable_of_hasCompactSupport
       (HasCompactSupport.intro hUc fun x hx => by simp [pd_pd_eq_zero_of_notMem_tsupport hx])
   have hsumA : (∫ x in thickening (ε / 2) annTop, (pd 0 (pd 0 U) x ^ 2 + pd 1 (pd 0 U) x ^ 2)) +
       ∫ x in thickening (ε / 2) annTop, (pd 0 (pd 1 U) x ^ 2 + pd 1 (pd 1 U) x ^ 2) ≤ H := by
@@ -299,13 +301,15 @@ theorem abs_topM_le (ker : Kernel) {b : E2 → E2} (hb : ContDiff ℝ 1 b) {B B'
     refine le_of_eq_of_le ?_ (setIntegral_hessSq_le hU hUc (thickening (ε / 2) annTop))
     congr 1; funext x; rw [hessSq_eq_sum_grad]
   have hTu : ∫ x in annTop, hessSq u x ≤ H :=
-    (setIntegral_hessSq_Pm_le ker j N hU hUc hT.measurableSet).trans (setIntegral_hessSq_le hU hUc _)
+    (setIntegral_hessSq_Pm_le ker j N hU hUc hT.measurableSet).trans
+        (setIntegral_hessSq_le hU hUc _)
   have hTũ : ∫ x in annTop, hessSq ũ x ≤ 64 * K ^ 2 := by
     have h1 := norm_setIntegral_le_of_norm_le_const (μ := volume) (s := annTop) (f := hessSq ũ)
       (C := 4 * K ^ 2) hT.measure_lt_top fun x hx => by
         rw [Real.norm_eq_abs, abs_of_nonneg (hessSq_nonneg ũ x)]
         simp only [hessSq, Fin.sum_univ_two]
-        have h := fun a c => sq_le_sq' (abs_le.1 (hK x hx.1 hx.2 a c)).1 (abs_le.1 (hK x hx.1 hx.2 a c)).2
+        have h := fun a c => sq_le_sq' (abs_le.1 (hK x hx.1 hx.2 a c)).1
+            (abs_le.1 (hK x hx.1 hx.2 a c)).2
         linarith [h 0 0, h 0 1, h 1 0, h 1 1]
     have hv : volume.real annTop ≤ 16 := by
       have hsub : annTop ⊆ closedBall (0 : E2) 2 := fun x hx => by simpa using hx.2

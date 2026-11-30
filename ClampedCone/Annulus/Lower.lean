@@ -84,7 +84,7 @@ theorem k₁_lower {h R : ℝ} (hh : 0 < h) (hhR : h ≤ R) (hLR0 : 0 < log (1 /
       nlinarith
     linarith
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 4000000 in -- a long proof with many constants
 open Plate in
 theorem nl_annulus_lobe (C : NLCone) {b₀ : E3 → E3} (hb₀ : ContDiff ℝ ∞ b₀)
     (hb₀c : HasCompactSupport b₀)

@@ -62,7 +62,8 @@ theorem charge1_add_right (ker : Kernel) (n : ℕ) {G v w : E2 → ℝ} (hG : Co
     (hv : ContDiff ℝ 2 v) (hw : ContDiff ℝ 2 w) (x : E2) :
     charge1 ker n G (fun y => v y + w y) x = charge1 ker n G v x + charge1 ker n G w x := by
   unfold charge1
-  have e1 : mollStep ker n (fun y => v y + w y) = fun y => mollStep ker n v y + mollStep ker n w y :=
+  have e1 : mollStep ker n (fun y => v y + w y) =
+      fun y => mollStep ker n v y + mollStep ker n w y :=
     funext (mollStep_add ker n hv.continuous hw.continuous)
   have sv : ContDiff ℝ 2 (mollStep ker n v) :=
     (contDiff_mollStep ker n hv.continuous).of_le (by simp)
@@ -209,7 +210,7 @@ theorem carleson_term (ker : Kernel) {CF : ℝ} (hCF0 : 0 ≤ CF)
       _ ≤ ∫ x, (t * varW ker n (hessF G) x + varW ker n (hessF Fm) x / t) / 4 := by
           refine integral_mono_of_nonneg (Eventually.of_forall fun x => abs_nonneg _) hint
             (Eventually.of_forall fun x => ?_)
-          show |Ψ x * charge1 ker n G Fm x| ≤
+          change |Ψ x * charge1 ker n G Fm x| ≤
             (t * varW ker n (hessF G) x + varW ker n (hessF Fm) x / t) / 4
           rw [abs_mul]
           have h1 := abs_charge1_le ker n hG hFm x

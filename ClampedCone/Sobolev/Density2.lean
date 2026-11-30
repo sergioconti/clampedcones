@@ -127,13 +127,13 @@ theorem glue_rescale_fvk (C : FvKCone) (M : ℝ) : ∃ K, 0 ≤ K ∧ ∀ ε : �
       fun j x hx => ?_⟩, fun x hx => ?_, fun h hh => ?_⟩
   · have hrx : 1 + 2 * ε ≤ ‖r • x‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr0]; nlinarith
-    show r⁻¹ * glue (etaL ε) f ft (r • x) = C.f x
+    change r⁻¹ * glue (etaL ε) f ft (r • x) = C.f x
     rw [glue, etaL_eq_zero hε hrx, zero_mul, add_zero,
       (hftev (by linarith : 1 / 2 < ‖r • x‖)).eq_of_nhds, C.f_homog r hr0 x]
     field_simp
   · have hrx : 1 + 2 * ε ≤ ‖r • x‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr0]; nlinarith
-    show r⁻¹ * glue (etaL ε) (w j) (wt j) (r • x) = C.w j x
+    change r⁻¹ * glue (etaL ε) (w j) (wt j) (r • x) = C.w j x
     rw [glue, etaL_eq_zero hε hrx, zero_mul, add_zero,
       (hwtev j (by linarith : 1 / 2 < ‖r • x‖)).eq_of_nhds, C.w_homog j r hr0 x]
     field_simp
@@ -142,7 +142,7 @@ theorem glue_rescale_fvk (C : FvKCone) (M : ℝ) : ∃ K, 0 ≤ K ∧ ∀ ε : �
     have hpd : ∀ i, |pd i (fun x => r⁻¹ * fh (r • x)) x| ≤ S + (3 * π * B + Kc + δ₁) := by
       intro i
       rw [pd_rescale hfhd hr0.ne']
-      show |pd i fh (r • x)| ≤ _
+      change |pd i fh (r • x)| ≤ _
       set y := r • x
       have hyr : ‖y‖ < r := by
         simp only [y, norm_smul, Real.norm_eq_abs, abs_of_pos hr0]; nlinarith [norm_nonneg x]

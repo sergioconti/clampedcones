@@ -49,12 +49,14 @@ theorem hasDerivAt_gradLoop (C : FvKCone) (θ : ℝ) :
   rw [gradLoop_eq]
   refine h.congr_deriv ?_
   ext i
-  fin_cases i <;> simp [loopV, velC, hessC, pd] <;> ring
+  fin_cases i <;> simp [loopV, velC, hessC, pd]
 
 theorem continuous_hessC (C : FvKCone) (i a : Fin 2) : Continuous (hessC C i a) :=
   (continuous_pd_of_C1 (contDiff_one_pd (contDiff_fcReg C) a) i).comp
     (by unfold circ; exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i => by
-      fin_cases i <;> simp <;> fun_prop))
+      fin_cases i <;> simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.isValue,
+          Matrix.cons_val_zero, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+          fun_prop))
 
 theorem continuous_loopV (C : FvKCone) : Continuous (loopV C) := by
   have hv : ∀ a, Continuous (velC C a) := fun a =>
@@ -166,9 +168,11 @@ theorem exists_loopV_ne_zero (C : FvKCone) (hC : ¬ C.IsFlat) : ∃ θ, loopV C 
     simp only [velC] at h2
     have hc := cos_sq_add_sin_sq θ
     have e0 : hessC C 0 a θ = cos θ * (cos θ * hessC C 0 a θ + sin θ * hessC C 1 a θ) -
-        sin θ * (-sin θ * hessC C 0 a θ + cos θ * hessC C 1 a θ) := by linear_combination -(hessC C 0 a θ) * hc
+        sin θ * (-sin θ * hessC C 0 a θ + cos θ * hessC C 1 a θ) := by
+      linear_combination -(hessC C 0 a θ) * hc
     have e1 : hessC C 1 a θ = sin θ * (cos θ * hessC C 0 a θ + sin θ * hessC C 1 a θ) +
-        cos θ * (-sin θ * hessC C 0 a θ + cos θ * hessC C 1 a θ) := by linear_combination -(hessC C 1 a θ) * hc
+        cos θ * (-sin θ * hessC C 0 a θ + cos θ * hessC C 1 a θ) := by
+      linear_combination -(hessC C 1 a θ) * hc
     rw [h1, h2] at e0 e1
     fin_cases i
     · simpa using e0
@@ -289,9 +293,10 @@ theorem excSet_countable (C : FvKCone) : (excSet C).Countable := by
     obtain ⟨c, hc, hL⟩ := lower_bound_indep hd
     have hF := ((hasDerivAt_gradLoop C θ).hasFDerivAt.comp (θ, θ')
       (hasFDerivAt_fst (𝕜 := ℝ) (p := (θ, θ')))).sub
-      ((hasDerivAt_gradLoop C θ').hasFDerivAt.comp (θ, θ') (hasFDerivAt_snd (𝕜 := ℝ) (p := (θ, θ'))))
+      ((hasDerivAt_gradLoop C θ').hasFDerivAt.comp (θ, θ')
+          (hasFDerivAt_snd (𝕜 := ℝ) (p := (θ, θ'))))
     obtain ⟨U, hU, hUz⟩ := isolated_zero (F := fun p : ℝ × ℝ => γ p.1 - γ p.2) hF
-      (by simp [Function.comp, γ, hγ]) hc fun h => by simpa using hL h
+      (by simp [γ, hγ]) hc fun h => by simpa using hL h
     exact ⟨U, hU, fun y hy hyQ => hUz y hy (by simp only [Q, mem_ofPred_eq] at hyQ; simp [hyQ])⟩
   · -- parallel velocities: `θ' = θ + π` modulo `2π`
     right
@@ -329,7 +334,8 @@ theorem excSet_countable (C : FvKCone) : (excSet C).Countable := by
         exact (hasDerivAt_gradLoop C (θ + π)).comp_add_const θ π |>.sub (hasDerivAt_gradLoop C θ)
       have hd' : V (θ + π) - V θ ≠ 0 := by rw [hVπ]; exact sub_ne_zero.2 hne
       obtain ⟨U, hU, hUz⟩ := isolated_zero (X := ℝ) hD.hasFDerivAt
-        (show γ (θ + π) - γ θ = 0 by rw [hγπ]; exact sub_eq_zero.2 hγ) (norm_pos_iff.2 hd') fun h => by
+        (show γ (θ + π) - γ θ = 0 by rw [hγπ]; exact sub_eq_zero.2 hγ) (norm_pos_iff.2 hd')
+        fun h => by
           simp [norm_smul, mul_comm]
       exact ⟨U, hU, fun y hy hyZ => hUz y hy hyZ⟩
 
@@ -504,7 +510,7 @@ theorem nonNeutral_of_not_isFlat (C : FvKCone) (hC : ¬ C.IsFlat) : C.NonNeutral
       obtain ⟨hs, hcs, -, -, -⟩ := cutK_props hK n
       have hb := hzero (fun p => cutK K n p • v) (hs.smul contDiff_const) hcs.smul_right
       have hper : Function.Periodic (F n) (2 * π) := fun θ => by
-        show cutK K n (gradLoop C (θ + 2 * π)) * inner ℝ v (loopV C (θ + 2 * π)) =
+        change cutK K n (gradLoop C (θ + 2 * π)) * inner ℝ v (loopV C (θ + 2 * π)) =
           cutK K n (gradLoop C θ) * inner ℝ v (loopV C θ)
         rw [gradLoop_periodic C θ, loopV_periodic C θ]
       unfold lineIntegral at hb

@@ -128,7 +128,8 @@ theorem nl_lower_bound_sobolev_aux (C : NLCone) (hC : ¬ C.IsFlat) :
     have hh' : h / r < h₀ := lt_of_le_of_lt (div_le_self hh.le hr1) hhh
     have hC2 := hmain (h / r) (by positivity) hh' v hv
     have hE := hvE h hh
-    set I := ∫⁻ x in ball (0 : E2) (1 + ε), ENNReal.ofReal (dO (gradU (fun α => mol n (u α)) x) ^ 2 +
+    set I := ∫⁻ x in ball (0 : E2) (1 + ε), ENNReal.ofReal
+        (dO (gradU (fun α => mol n (u α)) x) ^ 2 +
       h ^ 2 * hessSqU (fun α => mol n (u α)) x)
     set L := ENNReal.ofReal (K * ε * (1 + h ^ 2))
     have hvol : L * volume (ball (0 : E2) (1 + ε)) ≤
@@ -160,7 +161,8 @@ theorem nl_lower_bound_sobolev_aux (C : NLCone) (hC : ¬ C.IsFlat) :
           nlinarith
   -- the limit `n → ∞`
   have hJ := plate_J_le C hKy hext hε hε1 h
-  set E := ∫⁻ x in ball (0 : E2) 1, ENNReal.ofReal (dO (WithLp.toLp 2 fun ι : Idx => G ι.2 ι.1 x) ^ 2 +
+  set E := ∫⁻ x in ball (0 : E2) 1, ENNReal.ofReal
+      (dO (WithLp.toLp 2 fun ι : Idx => G ι.2 ι.1 x) ^ 2 +
     h ^ 2 * ∑ α, ∑ i, ∑ j, H α i j x ^ 2)
   set J := ∫⁻ x in ball (0 : E2) (1 + ε),
     ENNReal.ofReal (dO (WithLp.toLp 2 fun ι : Idx => G ι.2 ι.1 x) ^ 2 +

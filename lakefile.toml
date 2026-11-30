@@ -1,6 +1,7 @@
 name = "clampedcone"
 version = "0.1.0"
 keywords = ["math"]
+allowNonModules = true  # files do not use the `module` system; silences Lake's per-import warnings
 defaultTargets = ["ClampedCone"]
 
 [leanOptions]

@@ -148,7 +148,7 @@ theorem abs_integral_mul_DetU_le (ker : Kernel) {U : Fin 3 → E2 → ℝ}
       (continuous_pd_of_C1 ((hU α).of_le (by norm_num)) b)
   have hφ2 : ContDiff ℝ 2 φ := hφ.of_le (by simp)
   have hfc : Continuous f := by
-    simp only [f, cofDotS]
+    simp only [f]
     exact ((((hg 0 0).sub continuous_const).mul (continuous_pd_pd hφ2 1 1)).sub
       ((continuous_const.mul (hg 0 1)).mul (continuous_pd_pd hφ2 0 1))).add
       (((hg 1 1).sub continuous_const).mul (continuous_pd_pd hφ2 0 0))

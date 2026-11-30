@@ -236,7 +236,7 @@ def toE6 (M : Fin 3 → Fin 3 → ℝ) : E6 := WithLp.toLp 2 fun ι : Idx => M �
 
 theorem one_mem_SO3 : toE9 (fun α i => if α = i then 1 else 0) ∈ SO3 := by
   refine ⟨fun i j => ?_, ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three]
+  · fin_cases i <;> fin_cases j <;> simp
   · have : (Matrix.of fun α i => toE9 (fun α i => if α = i then (1 : ℝ) else 0) (α, i)) = 1 := by
       ext α i; simp [Matrix.one_apply]
     rw [this, Matrix.det_one]

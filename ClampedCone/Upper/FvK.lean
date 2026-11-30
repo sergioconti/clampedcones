@@ -169,10 +169,10 @@ theorem admissible_H (C : FvKCone) {h : ℝ} (hh : 0 < h) (h2 : h < 1 / 2) :
   refine ⟨contDiff_const.mul ((contDiff_fcReg C).comp (contDiff_id.const_smul _)),
     fun c => contDiff_const.mul ((contDiff_wReg C c).comp (contDiff_id.const_smul _)),
     fun x hx => ?_, fun c x hx => ?_⟩
-  · simp only [fH, fcReg, gReg_eq (hn x hx), sub_zero, one_mul,
+  · simp only [fH, fcReg, gReg_eq (hn x hx), 
       C.f_homog _ (inv_pos.2 hh)]
     field_simp
-  · simp only [wH, wReg, gReg_eq (hn x hx), sub_zero, one_mul,
+  · simp only [wH, wReg, gReg_eq (hn x hx), 
       C.w_homog c _ (inv_pos.2 hh)]
     field_simp
 
