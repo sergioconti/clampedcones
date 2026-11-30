@@ -1,0 +1,10 @@
+Clamped conical sheets with a free apex: Lean formalization
+Copyright 2026 Sergio Conti, Patrick Dondl
+
+This product includes a definition derived from the Lean project DeGiorgi
+(https://github.com/scottnarmstrong/DeGiorgi, arXiv:2604.05984),
+Copyright 2026 Scott Armstrong and Julia Kempe, licensed under the Apache
+License, Version 2.0: the definition HasWeakPartialDeriv in
+ClampedCone/Statement.lean is a verbatim copy of DeGiorgi.HasWeakPartialDeriv,
+as distributed in the library rigidity (https://github.com/sergioconti/rigidity),
+on which this project depends.

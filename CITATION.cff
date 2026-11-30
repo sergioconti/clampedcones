@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper given under preferred-citation."
+title: "Lean 4 formalization of \"A logarithmic lower bound for clamped conical sheets\""
+type: software
+authors:
+  - family-names: Conti
+    given-names: Sergio
+    affiliation: "Universität Bonn"
+    orcid: "https://orcid.org/0000-0001-7987-9174"
+  - family-names: Dondl
+    given-names: Patrick
+    affiliation: "Universität Freiburg"
+    orcid: "https://orcid.org/0000-0003-3035-7230"
+repository-code: "https://github.com/sergioconti/clampedcones"
+license: Apache-2.0
+date-released: "2026-11-30"
+keywords:
+  - thin elastic sheets
+  - d-cones
+  - energy scaling
+  - Föppl–von Kármán
+  - nonlinear plate theory
+  - calculus of variations
+  - Lean 4
+  - Mathlib
+preferred-citation:
+  type: article
+  title: "A logarithmic lower bound for clamped conical sheets"
+  authors:
+    - family-names: Conti
+      given-names: Sergio
+      orcid: "https://orcid.org/0000-0001-7987-9174"
+    - family-names: Dondl
+      given-names: Patrick
+      orcid: "https://orcid.org/0000-0003-3035-7230"
+  year: 2026
+  # to be added once known, e.g. for arXiv:
+  # identifiers:
+  #   - type: other
+  #     value: "arXiv:XXXX.XXXXX"
+  # url: "https://arxiv.org/abs/XXXX.XXXXX"
+  # doi: "10.48550/arXiv.XXXX.XXXXX"

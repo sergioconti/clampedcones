@@ -1,0 +1,24 @@
+name = "clampedcone"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ClampedCone"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "rigidity"
+git = "https://github.com/sergioconti/rigidity.git"
+rev = "966238da8eef3d1b0ba7944df23e43eda5327ed2"
+
+[[lean_lib]]
+name = "ClampedCone"
