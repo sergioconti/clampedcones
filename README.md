@@ -3,7 +3,8 @@
 This repository contains a Lean 4 / Mathlib formalization of the main results of the paper (cited
 as [CC] in the Lean files)
 
-> S. Conti, P. Dondl, *A logarithmic lower bound for clamped conical sheets*, (2026), which will appear on arXiv and/or cvgmt.sns.it soon. The precise reference will be inserted in a revised version of this file.
+> S. Conti, P. Dondl, *A logarithmic lower bound for clamped conical sheets*, preprint (2026),
+> [arXiv:2612.00263](https://arxiv.org/abs/2612.00263).
 
 A thin elastic disk is clamped along its boundary to a non-flat developable cone (d-cone): the
 position and the gradient of the cone are prescribed on `∂B₁`, and nothing is imposed at the apex.
@@ -208,6 +209,18 @@ is split over several files has consecutively numbered parts (`Part1`, `Part2`, 
 ## Citation
 
 If you use this code, please cite the paper above; see also [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@misc{ContiDondl2026,
+  author        = {Conti, Sergio and Dondl, Patrick},
+  title         = {A logarithmic lower bound for clamped conical sheets},
+  year          = {2026},
+  eprint        = {2612.00263},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.00263},
+  doi           = {10.48550/arXiv.2612.00263},
+}
+```
 
 ## Authorship and license
 
